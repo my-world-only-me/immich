@@ -14,7 +14,12 @@
         "blob:",
         "https://pay.futo.org",
         "https://static.immich.cloud",
-        "https://tiles.immich.cloud"
+        "https://tiles.immich.cloud",
+        "https://*.is.autonavi.com",
+        "https://*.map.gtimg.com",
+        "https://tile.openstreetmap.org",
+        "https://basemaps.cartocdn.com",
+        "https://*.basemaps.cartocdn.com"
       ],
       "worker-src": ["'self'", "blob:"],
       "frame-src": ["'self'"],
