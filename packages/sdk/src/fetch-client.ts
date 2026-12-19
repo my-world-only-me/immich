@@ -255,12 +255,16 @@ export type AdminConfigMachineLearningDto = {
     urls: string[];
 };
 export type AdminConfigMapDto = {
+    /** Coordinate reference system of the selected map tiles */
+    coordinateSystem: MapCoordinateSystem;
     /** Dark map style URL */
     darkStyle: string;
     /** Enabled */
     enabled: boolean;
     /** Light map style URL */
     lightStyle: string;
+    /** Map tile provider */
+    provider: MapProvider;
 };
 export type AdminConfigFacesDto = {
     /** Import */
@@ -1734,12 +1738,16 @@ export type UserConfigMachineLearningDto = {
     ocr: UserConfigOcrDto;
 };
 export type UserConfigMapDto = {
+    /** Coordinate reference system of the selected map tiles */
+    coordinateSystem: MapCoordinateSystem;
     /** Dark map style URL */
     darkStyle: string;
     /** Enabled */
     enabled: boolean;
     /** Light map style URL */
     lightStyle: string;
+    /** Map tile provider */
+    provider: MapProvider;
 };
 export type UserConfigAppriseDto = {
     /** Whether Apprise notifications are enabled */
@@ -2384,12 +2392,16 @@ export type PublicConfigFFmpegDto = {
     realtime: PublicConfigFFmpegRealtimeDto;
 };
 export type PublicConfigMapDto = {
+    /** Coordinate reference system of the selected map tiles */
+    coordinateSystem: MapCoordinateSystem;
     /** Dark map style URL */
     darkStyle: string;
     /** Enabled */
     enabled: boolean;
     /** Light map style URL */
     lightStyle: string;
+    /** Map tile provider */
+    provider: MapProvider;
 };
 export type PublicConfigOAuthDto = {
     /** Auto launch */
@@ -8660,6 +8672,20 @@ export enum ImageEffort {
     Medium = "medium",
     High = "high",
     Max = "max"
+}
+export enum MapProvider {
+    Immich = "immich",
+    Amap = "amap",
+    AmapSatellite = "amapSatellite",
+    Tencent = "tencent",
+    Osm = "osm",
+    Carto = "carto",
+    Custom = "custom"
+}
+export enum MapCoordinateSystem {
+    Wgs84 = "wgs84",
+    Gcj02 = "gcj02",
+    Bd09 = "bd09"
 }
 export enum ImageFormat {
     Jpeg = "jpeg",

@@ -19,6 +19,10 @@ import {
   ImageFormatSchema,
   LogLevel,
   LogLevelSchema,
+  MapCoordinateSystem,
+  MapCoordinateSystemSchema,
+  MapProvider,
+  MapProviderSchema,
   OAuthTokenEndpointAuthMethod,
   OAuthTokenEndpointAuthMethodSchema,
   ReleaseChannel,
@@ -306,6 +310,8 @@ const AdminConfigSchemaWithVisibility = z
         enabled: configBool.describe('Enabled').meta({ visibility: Public }),
         lightStyle: z.url().describe('Light map style URL').meta({ visibility: Public }),
         darkStyle: z.url().describe('Dark map style URL').meta({ visibility: Public }),
+        provider: MapProviderSchema.meta({ visibility: Public }),
+        coordinateSystem: MapCoordinateSystemSchema.meta({ visibility: Public }),
       })
       .meta({ id: 'AdminConfigMapDto' }),
     reverseGeocoding: z
@@ -803,6 +809,8 @@ export const defaults = Object.freeze<SystemConfig>({
     enabled: true,
     lightStyle: 'https://tiles.immich.cloud/v1/style/light.json',
     darkStyle: 'https://tiles.immich.cloud/v1/style/dark.json',
+    provider: MapProvider.Immich,
+    coordinateSystem: MapCoordinateSystem.Wgs84,
   },
   reverseGeocoding: {
     enabled: true,

@@ -7,15 +7,28 @@
   import FormatMessage from '#lib/elements/FormatMessage.svelte';
   import { createPreloadedQuery } from '#lib/queries/client.ts';
   import { getAdminConfigQuery } from '#lib/queries/config-admin.query.ts';
+  import { getProviderCoordinateSystem } from '#lib/components/shared-components/map/map-provider-styles.ts';
+  import { MapCoordinateSystem, MapProvider } from '@immich/sdk';
   import { Link } from '@immich/ui';
   import { cloneDeep } from 'lodash-es';
   import { t } from 'svelte-i18n';
   import { fade } from 'svelte/transition';
+  import SettingSelect from './SettingSelect.svelte';
 
   const query = createPreloadedQuery(getAdminConfigQuery);
   const config = $derived(query.data);
 
   let configToEdit = $state(cloneDeep(config));
+
+  // 只有「Immich 默认」和「自定义」会用到下面的 style URL，内置地图源自己带 style
+  const styleUrlEditable = $derived(
+    configToEdit.map.provider === MapProvider.Immich || configToEdit.map.provider === MapProvider.Custom,
+  );
+
+  // 内置地图源自带坐标系（高德 / 腾讯 = GCJ-02），切换时自动带出，仍可手动覆盖
+  const handleProviderChange = (provider: string | number) => {
+    configToEdit.map.coordinateSystem = getProviderCoordinateSystem(provider as MapProvider);
+  };
 </script>
 
 <div class="mt-2">
@@ -33,13 +46,50 @@
 
             <hr />
 
+            <SettingSelect
+              name="map-provider"
+              label={$t('admin.map_provider')}
+              desc={$t('admin.map_provider_description')}
+              key="map.provider"
+              bind:value={configToEdit.map.provider}
+              onSelect={handleProviderChange}
+              disabled={!configToEdit.map.enabled}
+              isEdited={configToEdit.map.provider !== config.map.provider}
+              options={[
+                { value: MapProvider.Immich, text: $t('admin.map_provider_immich') },
+                { value: MapProvider.Amap, text: $t('admin.map_provider_amap') },
+                { value: MapProvider.AmapSatellite, text: $t('admin.map_provider_amap_satellite') },
+                { value: MapProvider.Tencent, text: $t('admin.map_provider_tencent') },
+                { value: MapProvider.Osm, text: $t('admin.map_provider_osm') },
+                { value: MapProvider.Carto, text: $t('admin.map_provider_carto') },
+                { value: MapProvider.Custom, text: $t('admin.map_provider_custom') },
+              ]}
+            />
+
+            <SettingSelect
+              name="map-coordinate-system"
+              label={$t('admin.map_coordinate_system')}
+              desc={$t('admin.map_coordinate_system_description')}
+              key="map.coordinateSystem"
+              bind:value={configToEdit.map.coordinateSystem}
+              disabled={!configToEdit.map.enabled}
+              isEdited={configToEdit.map.coordinateSystem !== config.map.coordinateSystem}
+              options={[
+                { value: MapCoordinateSystem.Wgs84, text: $t('admin.map_coordinate_system_wgs84') },
+                { value: MapCoordinateSystem.Gcj02, text: $t('admin.map_coordinate_system_gcj02') },
+                { value: MapCoordinateSystem.Bd09, text: $t('admin.map_coordinate_system_bd09') },
+              ]}
+            />
+
+            <hr />
+
             <SettingInputField
               inputType={SettingInputFieldType.TEXT}
               label={$t('admin.map_light_style')}
               description={$t('admin.map_style_description')}
               key="map.lightStyle"
               bind:value={configToEdit.map.lightStyle}
-              disabled={!configToEdit.map.enabled}
+              disabled={!configToEdit.map.enabled || !styleUrlEditable}
               isEdited={configToEdit.map.lightStyle !== config.map.lightStyle}
             />
             <SettingInputField
@@ -48,7 +98,7 @@
               description={$t('admin.map_style_description')}
               key="map.darkStyle"
               bind:value={configToEdit.map.darkStyle}
-              disabled={!configToEdit.map.enabled}
+              disabled={!configToEdit.map.enabled || !styleUrlEditable}
               isEdited={configToEdit.map.darkStyle !== config.map.darkStyle}
             />
           </div>

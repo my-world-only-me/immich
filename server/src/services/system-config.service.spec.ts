@@ -10,6 +10,8 @@ import {
   ImageEffort,
   ImageFormat,
   LogLevel,
+  MapCoordinateSystem,
+  MapProvider,
   OAuthTokenEndpointAuthMethod,
   QueueName,
   ReleaseChannel,
@@ -154,6 +156,8 @@ const updatedConfig = Object.freeze<SystemConfig>({
     enabled: true,
     lightStyle: 'https://tiles.immich.cloud/v1/style/light.json',
     darkStyle: 'https://tiles.immich.cloud/v1/style/dark.json',
+    provider: MapProvider.Immich,
+    coordinateSystem: MapCoordinateSystem.Wgs84,
   },
   nightlyTasks: {
     startTime: '00:00',
